@@ -1,4 +1,4 @@
-# Traffic Violation Behavior Classification Using Historical Records
+﻿# Traffic Violation Behavior Classification Using Historical Records
 
 Mini-capstone for **Fundamentals of Data Mining 1**, National Teachers College.
 
@@ -63,7 +63,7 @@ A browser tab opens at <http://localhost:8501>. Follow the sidebar:
 | Classify record | Classify one new record from a form, or a CSV of records (without the target) |
 | Reports | Download every output file or one ZIP |
 
-Pages stay locked (🔒 in the sidebar) until their earlier steps are done, and each step ends
+Pages stay locked (ðŸ”’ in the sidebar) until their earlier steps are done, and each step ends
 with a button to the next one. Changing the dataset, target or
 settings clears old results so stale numbers are never shown.
 
@@ -94,7 +94,7 @@ Exit codes: `0` success, `1` data/validation error, `2` bad arguments or ambiguo
 
 ## 5. Outputs
 
-Each run writes to its own folder, `outputs/run_<date>_<time>_<hash>/`:
+Each run writes to its own folder, `outputs/run_<date>_<time>_<hash>_<random>/`:
 
 | File | Content |
 |---|---|

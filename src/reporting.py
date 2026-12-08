@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import math
+import secrets
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -78,9 +79,14 @@ def write_json(data: Any, path: Path) -> None:
 
 
 def make_run_id(data_key: str, signature: str) -> str:
+    """Unique run folder name: time, a fingerprint of data + settings, and a random part.
+
+    The random part keeps two runs of the same data in the same second (a double click, or
+    two visitors on a shared server) from colliding.
+    """
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     digest = hashlib.sha1(f"{data_key}|{signature}".encode()).hexdigest()[:6]
-    return f"run_{stamp}_{digest}"
+    return f"run_{stamp}_{digest}_{secrets.token_hex(3)}"
 
 
 # --------------------------------------------------------------------------

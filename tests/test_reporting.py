@@ -69,6 +69,27 @@ def test_second_run_gets_new_folder(run, artificial_csv, tmp_path):
     assert paths2["summary"].parent != paths["summary"].parent
 
 
+def test_identical_runs_in_same_second_do_not_collide(artificial_csv, tmp_path, monkeypatch):
+    # Reproduces the Streamlit Cloud crash (FileExistsError): same data + same settings started in
+    # the same second, e.g. a double click. The clock is frozen so both runs get the same timestamp.
+    from datetime import datetime as real_datetime
+
+    import src.reporting as reporting
+
+    class FrozenDatetime(real_datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return real_datetime(2026, 12, 8, 10, 0, 0)
+
+    monkeypatch.setattr(reporting, "datetime", FrozenDatetime)
+    ds = load_csv(artificial_csv)
+    cfg = RunConfig(target="violation_type", n_rows=2500)
+    r1, p1 = run_workflow(ds, cfg, tmp_path / "outputs")
+    r2, p2 = run_workflow(ds, cfg, tmp_path / "outputs")
+    assert r1.run_id != r2.run_id
+    assert p1["summary"].exists() and p2["summary"].exists()
+
+
 def test_zip_excludes_model_by_default(run):
     _, _, paths = run
     names = zipfile.ZipFile(io.BytesIO(make_zip(paths))).namelist()
