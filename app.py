@@ -202,7 +202,8 @@ if page == "Overview":
 # Dataset
 # --------------------------------------------------------------------------
 elif page == "Dataset":
-    st.write("Load the original CSV downloaded from the Kaggle page. Files are read locally and never uploaded anywhere.")
+    st.write("Load the original CSV downloaded from the Kaggle page. An uploaded file goes only to the machine running this app "
+             "(your computer when run locally, Streamlit's server online) and is not stored after the session.")
     tab_up, tab_local = st.tabs(["Upload CSV", "CSV in the data/ folder"])
     with tab_up:
         up = st.file_uploader("Choose the CSV file", type=["csv"], key="uploader")
