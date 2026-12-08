@@ -70,7 +70,7 @@ settings clears old results so stale numbers are never shown.
 ### Online version (Streamlit Community Cloud)
 
 The same dashboard is deployed from this repository's `main` branch with main file
-`app.py` and Python 3.12. Online runs are temporary: outputs disappear when the app
+`app.py`; it runs on Python 3.14 there (local testing used 3.12). Online runs are temporary: outputs disappear when the app
 restarts, so download the ZIP from the Reports page.
 
 ## 4. Run the command-line program
