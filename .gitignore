@@ -1,0 +1,16 @@
+﻿# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Run outputs (regenerate locally). The Kaggle CSV (MIT) is committed for the online app;
+# any other CSV in data/ stays local.
+data/*.csv
+!data/Indian_Traffic_Violations.csv
+data/*.zip
+outputs/*
+!outputs/.gitkeep
+
+# Local editor/agent config
+.claude/
