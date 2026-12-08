@@ -27,17 +27,19 @@ def test_pages_block_until_prerequisites(app):
     for page in ["Overview", "Dataset", "Preprocessing", "Train model", "Evaluation", "Classify record", "Reports"]:
         go(app, page)
     # Without data every later page shows guidance instead of results
-    assert any("Train the model first" in i.value or "No successful run" in i.value for i in app.info)
+    assert any("train the model first" in i.value.lower() for i in app.info)
 
 
 def test_full_workflow_and_invalidation(app, artificial_csv):
     app.session_state["ds"] = load_csv(artificial_csv)
     go(app, "Dataset")
     next(sb for sb in app.selectbox if sb.label.startswith("Target column")).set_value("violation_type").run()
-    next(c for c in app.checkbox if c.label.startswith("I confirm")).check().run()
+    assert not app.session_state["target_confirmed"]  # choosing is not confirming
     app.number_input[0].set_value(2500).run()
-    next(b for b in app.button if b.label == "Save target and settings").click().run()
+    next(b for b in app.button if b.label == "Confirm target and settings").click().run()
     assert app.session_state["target_confirmed"]
+    next(b for b in app.button if b.label.startswith("Next: Preprocessing")).click().run()
+    assert app.session_state["page"] == "Preprocessing"
 
     go(app, "Preprocessing")
     next(b for b in app.button if b.label.startswith("Run cleaning")).click().run(timeout=TIMEOUT)
@@ -59,6 +61,18 @@ def test_full_workflow_and_invalidation(app, artificial_csv):
     # Changing settings must clear the old model and results
     go(app, "Dataset")
     app.number_input[0].set_value(2600).run()
-    next(b for b in app.button if b.label == "Save target and settings").click().run()
+    next(b for b in app.button if b.label == "Confirm target and settings").click().run()
     assert app.session_state["result"] is None
     assert app.session_state["prepared"] is None
+
+
+def test_quick_start_runs_everything(monkeypatch, tmp_path, artificial_csv):
+    monkeypatch.setenv("TV_OUTPUT_DIR", str(tmp_path / "outputs"))
+    monkeypatch.setenv("TV_INCLUDED_CSV", str(artificial_csv))
+    at = AppTest.from_file("../app.py", default_timeout=TIMEOUT)
+    at.run()
+    next(b for b in at.button if b.label == "Run the full analysis").click().run(timeout=TIMEOUT)
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state["result"] is not None
+    assert at.session_state["page"] == "Evaluation"
+    assert len(at.metric) >= 4

@@ -55,15 +55,16 @@ A browser tab opens at <http://localhost:8501>. Follow the sidebar:
 
 | Page | What you do |
 |---|---|
-| Overview | Scope, source and current progress |
-| Dataset | Upload the CSV (or choose it from `data/`), inspect it, **confirm the target column**, choose 2,500-4,000 records |
+| Overview | What the project does, and a **Quick start** button that runs the whole analysis on the included dataset |
+| Dataset | Use the included CSV or upload one, inspect it, **confirm the target column**; record count (2,500-4,000) under Advanced settings |
 | Preprocessing | Run cleaning; review the audit, feature decisions and data dictionary; download cleaned records |
 | Train model | See the fixed Random Forest settings and split; train |
 | Evaluation | Metrics, baseline comparison, confusion matrix, per-class report, misclassifications |
 | Classify record | Classify one new record from a form, or a CSV of records (without the target) |
 | Reports | Download every output file or one ZIP |
 
-Pages stay locked until their earlier steps are done. Changing the dataset, target or
+Pages stay locked (🔒 in the sidebar) until their earlier steps are done, and each step ends
+with a button to the next one. Changing the dataset, target or
 settings clears old results so stale numbers are never shown.
 
 ### Online version (Streamlit Community Cloud)
